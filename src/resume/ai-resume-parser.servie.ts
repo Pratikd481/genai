@@ -151,4 +151,5 @@ export class AiResumeParserService {
 
         return out;
     }
+
 }

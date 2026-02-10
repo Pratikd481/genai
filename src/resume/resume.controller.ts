@@ -24,7 +24,7 @@ export class ResumeController {
         console.log(`Received file upload request: ${file.originalname} from user: ${userId ?? 'unknown'}`);
 
         // Upload the PDF file to storage
-        const uploadResult = await this.pdfUploadService.uploadPdf(file, userId);
+        //const uploadResult = await this.pdfUploadService.uploadPdf(file, userId);
 
         // Extract text from the uploaded PDF using the extraction service
         const extractedData = await this.pdfTextExtractionService.extractTextFromBuffer(file.buffer);
@@ -36,7 +36,6 @@ export class ResumeController {
 
         return {
             message: 'Resume uploaded and parsed successfully',
-            uploadedFile: uploadResult,
             extractedData: {
                 text: extractedData.text,
                 pageCount: extractedData.pageCount,
